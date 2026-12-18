@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-fleet
+  namespace: fleet-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: nginx-fleet
+  template:
+    metadata:
+      labels:
+        app: nginx-fleet
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:stable
+        ports:
+        - containerPort: 80
